@@ -3,7 +3,7 @@
 To develop Executable Test Suites for testing XML documents in ETF using BaseX, you should be familiar with:
 
 * [XQuery](http://www.w3.org/TR/xquery-31/) and XML technologies in general
-* the ETF domain model (TODO: add link once the design report is published)
+* the ETF domain model (TODO: create overview page)
 
 ## Introduction
 
@@ -112,9 +112,7 @@ Test assertions may include messages. This is at least the case for failed asser
 
 ## Typical setup
 
-The BaseX test driver in ETF expects that each Executable Test Suite is specified using an XML document with the root element `etf:ExecutableTestSuite`. The content model is specified using an [XML schema](https://github.com/interactive-instruments/etf-bsxds/blob/master/src/main/resources/schema/model/test.xsd).
-
-This document includes a file reference to the XQuery to be executed (in `/etf:ExecutableTestSuite/etf:reference`). The BaseX test driver of ETF will execute this XQuery and pass the file reference to the Executable Test Suite document in an external variable `$etsFile`.
+The BaseX test driver in ETF expects that each Executable Test Suite is specified using an XML document described in the next section. The document includes a file reference to the XQuery to be executed. The BaseX test driver of ETF will execute this XQuery and pass the file reference to the Executable Test Suite document in an external variable `$etsFile`.
 
 The XQuery will process the Executable Test Suite document and execute each test assertion and return the XML document with the root element `etf:TestTaskResult` as described above.
 
@@ -122,7 +120,133 @@ The details are discussed in the following sections.
 
 ## XML document of an Executable Test Suite 
 
-(to be added)
+A document specifying an Executable Test Suite is an XML document with the root element `etf:ExecutableTestSuite`. The content model is specified using an [XML schema](https://github.com/interactive-instruments/etf-bsxds/blob/master/src/main/resources/schema/model/test.xsd).
+
+Here is a simple example:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<ExecutableTestSuite xmlns="http://www.interactive-instruments.de/etf/2.0" id="EID545f9e49-009b-4114-9333-7ca26413b5d4">
+	<itemHash>bQ==</itemHash>
+	<remoteResource>http://github.com/inspire-eu-validation/ets-repository/data-encoding/inspire-gml</remoteResource>
+	<localPath>/auto</localPath>
+	<label>Conformance class: INSPIRE GML encoding</label>
+	<description><![CDATA[This test suite examines GML documents against basic requirements for the GML encoding for spatial data sets in INSPIRE. This only covers application-schema-independent, generic requirements. Requirements related to specific application schemas are part of conformance classes with a dependency on this conformance class.<br/><br/>
+<b>This is a draft version. It has limitations and is expected to contain errors.</b> Please report any issues or problems <a href="https://github.com/interactive-instruments/ets-repository/issues" target="_blank">in GitHub</a>.<br/><br/>
+Known limitations are documented in the description of the applicable test case or test assertion.<br/><br/>
+Source: <a href="http://inspire.ec.europa.eu/id/ats/data-encoding/3.3/inspire-gml" target="_blank">Conformance Class 'INSPIRE GML encoding'</a><br/><br/>
+Pre-requisite conformance classes:
+<ul><li>Conformance Class 'GML 3.2 documents [OGC]'</li></ul>]]></description>
+	<reference>../../inspire-bsxets.xq</reference>
+	<version>0.1.0</version>
+	<author>interactive instruments GmbH</author>
+	<creationDate>2016-08-15T00:00:00Z</creationDate>
+	<lastEditor>interactive instruments GmbH</lastEditor>
+	<lastUpdateDate>2016-08-15T00:00:00Z</lastUpdateDate>
+	<testDriver ref="EID4dddc9e2-1b21-40b7-af70-6a2d156ad130"/>
+	<translationTemplateBundle ref="EID70a263c0-0ad7-42f2-9d4d-0d8a4ca71b52"/>
+	<supportedTestObjectTypes>
+		<testObjectType ref="EIDe1d4a306-7a78-4a3b-ae2d-cf5f0810853e"/>
+	</supportedTestObjectTypes>
+	<testModules>
+		<TestModule id="EID8e96257c-ae42-4123-b298-b8c5eda3a027">
+			<label>IGNORE</label>
+			<description>IGNORE</description>
+			<parent ref="EID545f9e49-009b-4114-9333-7ca26413b5d4"/>
+			<testCases>
+				<TestCase id="EIDf66872d4-3a1f-4581-a501-94200219bf13">
+					<label>Basic tests</label>
+					<description>Verify that all documents contain GML features and use the expected character encoding.</description>
+					<parent ref="EID8e96257c-ae42-4123-b298-b8c5eda3a027"/>
+					<testSteps>
+						<TestStep id="EIDc177cf64-3a66-4ac4-92b9-61207aab8007">
+							<label>IGNORE</label>
+							<description>IGNORE</description>
+							<parent ref="EIDf66872d4-3a1f-4581-a501-94200219bf13"/>
+							<statementForExecution>not applicable</statementForExecution>
+							<testItemType ref="EIDf483e8e8-06b9-4900-ab36-adad0d7f22f0"/>
+							<testAssertions>
+								<TestAssertion id="EIDcab35f1a-6292-44b9-ae2c-9ec62fc0f4b6">
+									<label>gml.a.1: Errors loading the XML documents</label>
+									<description><![CDATA[Report errors that occurred during loading the documents in the test object. A typical example is an XML document that is not well-formed and therefore cannot be processed.]]></description>
+									<parent ref="EIDc177cf64-3a66-4ac4-92b9-61207aab8007"/>
+									<expectedResult>NOT_APPLICABLE</expectedResult>
+									<expression>if (not($validationErrors)) then 'PASSED' else ('FAILED', for $error in $validationErrors return (local:addMessage('TR.valdiationError', map { 'text': $error })))</expression>
+									<testItemType ref="EIDf0edc596-49d2-48d6-a1a1-1ac581dcde0a"/>
+									<translationTemplates>
+										<translationTemplate ref="TR.valdiationError"/>
+									</translationTemplates>
+								</TestAssertion>
+								<TestAssertion id="EID928d8204-3015-4811-82fd-f4779b35385b">
+									<label>gml.a.2: Document root element</label>
+									<description><![CDATA[Check for each XML document that the root element is a GML feature or a GML feature collection.<br/><br/>
+For feature collections the following root elements are recognised:
+<ul>
+<li>wfs:FeatureCollection (WFS 2.0),</li>
+<li>gml:FeatureCollection (GML 3.2),</li>
+<li>base:SpatialDataSet (INSPIRE Base 3.2 or 3.3).</li>
+</ul>
+This test is a pre-condition to identify the INSPIRE features in the test object.<br/><br/>
+Relevant requirements and recommendations:
+<ul><li>Recommendation 11 - For the exchange of spatial objects in GML, an XML document with a FeatureCollection root element from ISO 19142:2010 (WFS 2.0) should be used.</li></ul>
+<b>Known limitations:</b>
+<ul>
+<li>Currently only feature collections are recognized as the test engine BaseX is not schema-aware. A new extension function is required to identify all feature elements.</li>
+</ul>
+Source: <a href="" target="_blank">Abstract Test Case 'Basic test'</a>]]></description>
+									<parent ref="EIDc177cf64-3a66-4ac4-92b9-61207aab8007"/>
+									<expectedResult>NOT_APPLICABLE</expectedResult>
+									<expression>
+let $filesWithErrors := $db[not(wfs:FeatureCollection or gml:FeatureCollection or base32:SpatialDataSet or base:SpatialDataSet or gml:AbstractFeature)][position() le $limitErrors]
+return 
+(if ($filesWithErrors) then 'FAILED' else 'PASSED',
+ local:error-statistics('TR.filesWithErrors', count($filesWithErrors)),
+ for $file in $filesWithErrors
+    order by local:filename($file)
+    let $root := $file/element()
+    return
+   	local:addMessage('TR.incorrectRoot', map { 'filename': local:filename($root), 'elementName': local-name($root), 'namespace': namespace-uri($root) }))
+									</expression>
+									<testItemType ref="EIDf0edc596-49d2-48d6-a1a1-1ac581dcde0a"/>
+									<translationTemplates>
+										<translationTemplate ref="TR.incorrectRoot"/>
+										<translationTemplate ref="TR.filesWithErrors"/>
+									</translationTemplates>
+								</TestAssertion>
+							</testAssertions>
+						</TestStep>
+					</testSteps>
+				</TestCase>
+			</testCases>
+		</TestModule>
+	</testModules>
+</ExecutableTestSuite>
+```
+
+Let's go through the document in detail:
+
+* All items that are stored by ETF and may be referenced include an attribute `id` where the value must be a UUID with a prefix "EID". There are many ways to generate a pool of UUIDs when drafting an Executable Test Suite, including web sites like https://www.uuidgenerator.net/.  
+* All items include the properties `etf:label` and `etf:description`. It is essential to provide these elements in order to generate test reports that are useful and understandable. The description may include HTML markup that will be used when generating test reports in HTML; the markup must encoded or embedded in a CDATA section.
+* All items, except the top level test suite, has a `etf:parent` child element with a `ref` attribute. The value of the `ref` attribute is the `id` of the ancestor item. Like in the case of the test result in the section "Introduction", the `ref` value is redundant as it could be derived from the nested document structure, but it is required so that the items can also be handled separately within ETF without losing the relationships between the items.
+* The elements `etf:itemHash` and `etf:localPath` are used by ETF internally. Use "bQ==" and "/auto" as initial values respectively.
+* The element `etf:remoteResource` may be included to provide a link to a webpage where additional information about the test suite can be found.
+* The element `etf:reference` is a local file reference to the XQuery to be executed by the ETF test driver for BaseX.
+* The elements `etf:version`, `etf:author`, `etf:creationDate`, `etf:lastEditor` and `etf:lastUpdateDate` are used to provide metadata about this version of the Executable Test Suite. The 'date' values are expected to include time and be in the UTC timezone.
+* The element `etf:testDriver` references the test driver for BaseX. The current test driver has a fixed identifier "EID4dddc9e2-1b21-40b7-af70-6a2d156ad130".
+* The element `etf:translationTemplateBundle` references an `etf:TranslationTemplateBundle` object containing all linguistic text in one or more languages used in an Executable Test Suite. The structure of the document is described below. Multiple Executable Test Suites may share a single bundle. A bundle is typically managed as a separate XML document.
+* The element `etf:supportedTestObjectTypes` includes references to the `etf:TestObjectType`s that this Executable Test Suite supports, i.e. the Executable Test Suite can be executed on test objects that are of one the referenced types. For each supported `etf:TestObjectType` an element `etf:testObjectType` is created.
+* Test modules, test cases, test steps and test assertions are described in the document where the nesting represents the structure of the test items. The example above has a single test module with a single test case with a single test step and two test assertions.
+* For BaseX tests the concept of test steps is usually not applicable and there will be exactly one test step for each test case. If label and description of the test step are set to the values "IGNORE" the superfluous test step will not be shown in test reports.
+* Often the additional structure level of test modules is not needed or used, i.e. there will be exactly one test module in the test suite. Again, if label and description of the test module are set to the values "IGNORE" the superfluous test module will not be shown in test reports.
+* The elements `etf:statementForExecution` and `etf:testItemType` in test steps are not relevant for tests using BaseX, but must be provided. `etf:statementForExecution` must be a value that is not empty; a typical approach is to use "not applicable" as the value. For `etf:testItemType`, reference "EIDf483e8e8-06b9-4900-ab36-adad0d7f22f0", which is a pre-defined `etf:TestItemType` for superfluous test steps in BaseX.
+* For test assertions the elements discussed in the next bullet items need to be provided.
+* The element `etf:expectedResult` is not relevant for tests using BaseX, but must be provided. Use "NOT_APPLICABLE" as the value.
+* The element `etf:testItemType` identifies the type of the test assertion. Three values are pre-defined for BaseX tests:
+  * "EIDf0edc596-49d2-48d6-a1a1-1ac581dcde0a" for assertions where the element `etf:expression` contains an XQuery fragment that has to be executed to determine the result.
+  * "EIDb48eeaa3-6a74-414a-879c-1dc708017e11" for assertions where the element `etf:expression` can be ignored and the result status will always be 'PASSED_MANUAL' indicating that the assertion needs to be checked manually by an expert.
+  * "EID92f22a19-2ec2-43f0-8971-c2da3eaafcd2" for assertions that are disabled, e.g. during the drafting phase or due to known issues that have to be fixed.
+* In case of an assertion of type "EIDf0edc596-49d2-48d6-a1a1-1ac581dcde0a", the element `etf:expression` contains an XQuery fragment that will be executed to determine the result and any messages for the user. The rules for these expressions are discussed in the next section about the XQuery document. 
+* The element `etf:translationTemplates` lists all message templates that may be created by the test assertion as part of the execution of the XQuery fragment.
 
 ## The XQuery document
 
@@ -134,6 +258,21 @@ The details are discussed in the following sections.
 
 ## Message templates
 
-## Attachements
+(to be added)
+
+## Advanced topics
 
 (to be added)
+
+### Multilingual labels and descriptions
+
+### Tags
+
+### Dependencies
+
+### Parameters
+
+### Attachements
+
+## Testing in the BaseX GUI
+
