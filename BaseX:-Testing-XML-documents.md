@@ -268,40 +268,189 @@ The ETF test driver for BaseX passes the following external variables to the XQu
 * `$testTaskResultId` is the id of the result, i.e. the `etf:TestTaskResult` element.
 * `etf:$projDir` is the local path to the project directory that is monitored by ETF and which contains all necessary files including the `etf:ExecutableTestSuite` document, the XQuery document, the `etf:TranslationTemplateBundle` document, etc.
 * `etf:$tmpDir` is the local path to a directory where additional files may be written during execution. This is discussed in the section on attachements below.
-* ETF loads all XML documents under test into one or more BaseX databases which are in the same file directory (`$dbDir`). Typically it will be one database, but for very large sets of XML documents the documents will distributed into several databases due to limitations in the number of XML nodes per database. In this case, the name of the databases will follow the pattern `concat($dbBaseName,'-',$i)` where `$i` is an integer between `0` and `$dbCount-1`. 
+* ETF loads all XML documents under test into one or more BaseX databases. Typically it will be one database, but for very large sets of XML documents the documents will distributed into several databases due to limitations in the number of XML nodes per database. In this case, the name of the databases will follow the pattern `concat($dbBaseName,'-',$i)` where `$i` is an integer between `0` and `$dbCount-1`. 
 * `$etsFile` is the local path to the XML document of the Executable Test Suite to be executed. 
 * `$validationErrors` is a string with any errors that occured during loading the XML documents under test into BaseX. Only documents with file extensions "xml" and "gml" are processed. Files that are not well-formed XML documents are excluded. If schema validation against a pre-defined schema is activated, only valid schemas are loaded. Any errors detected in the files by the XML parser are reported in this variable. This information may be used in a test assertion.
 
 How the XQuery processes the `etf:ExecutableTestSuite` document, executes queries for each XQuery assertion and generates the `etf:TestTaskResult` document is up to the developer of the Executable Test Suite, but the standard approach is the following:
 
-* ...
+* The values of the variables are checked. In case of an error an exception is raised.
+* The database(s) are opened.
+* The items to inspect, e.g. the elements representing GML features, are identified.
+* The Executable Test Suite document `$etsFile` is loaded.
+* A single XQuery that will execute the complete test suite using the eval() function of XQuery is compiled. This approach is necessary as the XQuery fragments in the `etf:expression` elements in the test assertions need to be executed. This single XQuery consists of a fixed prolog consisting of 
+  * namespace / module / variable declarations and functions used in `etf:expression` elements (this typically is read from a separate file),
+  * additional preparatory statements and
+  * the `etf:TestTaskResult` XML structure based on the test modules, test cases, test step and test assertions in the Executable Test Suite document.
+* Try/catch blocks are used frequently to contain error situations as good as possible, including errors in the XQuery fragments in `etf:expression` elements.
+* This XQuery is executed using eval() and the result is returned to the ETF test driver.
 
+A generic template for reuse is available in the [directory 'generic'](https://github.com/interactive-instruments/ets-repository/tree/master/generic). This includes
 
+* a [generic XQuery](https://github.com/interactive-instruments/ets-repository/blob/master/generic/ets-generic-bsxets.xq),
+* a [generic XQuery prolog](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-query-prolog.xq) for the dynamic XQuery that is compiled by ets-generic-bsxets.xq,
+* additional preparatory statements that add a statistics table with the number of features per feature type is adds features with geometries to a spatial index to support spatial queries in assertions using the [GmlGeoX module](https://github.com/interactive-instruments/etf-gmlgeox)),
+* a [starting point for a translation template bundle](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-ettb.xml) and
+* a [statistical table template](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-esrtt.xml).
 
+In this generic XQuery, the following variables are passed to the dynamic XQuery, i.e. these variables are available in the `etf:expression` fragments:
+
+* `$db`: the sequence of XML document nodes of the XML documents under test
+* `$features`: the sequence of GML feature elements in the XML documents under test
+* `$idMap`: a map of the gml:id values of the features 
+* `$testObjectId`: the id of the test object in ETF
+* `$logFile`: the name of the log file in the tmp directory
+* `$statFile`: the name of the file with the statistical table in the tmp directory
+* `$limitErrors`: to avoid memory and runtime issues in cases with millions of errors it is recommended to limit the number of errors that is processed for each assertion; by default '1000' is used
+* `$validationErrors`: the list of errors that occured when loading the XML documents under test into the BaseX databases
+
+Currently the XQuery fragment in an `etf:expression` in each assertion has to return a sequence of items, where the first item is a string with the status, e.g. 'PASSED' or 'FAILED'. Any additional items must be `etf:message` elements. 
+
+The current mechanism will soon be replaced by a new BaseX module implementing a listener similar to the following XQuery functions currently defined in generic-query-prolog.xq:
+
+* `start($id as xs:string) as empty-sequence()`
+* `end($id as xs:string, $status as xs:string) as empty-sequence()`
+* `addMessage($templateId as xs:string, $map as map(*)) as element()
+* `log($text as xs:string) as empty-sequence()`
+
+Once the listener is implemented, the whole generation of the `etf:TestTaskResult` document will be done by the ETF test driver.
 
 ## Parameters
 
-(to be added)
+Parameters for each Exectuable Test Suite may be declared as part of the `etf:ExecutableTestSuite` document. The ETF web application will include these parameters in the dialog when a test run is started.
 
-## Message templates
+The typical parameters for tests on sets of XML documents are:
 
-(to be added)
+* `files_to_test`: A regular expression. All files in the test object where the file name matches the regular expression will be check in the test, all other will be excluded. The default value '.*' matches all files.
+* `tests_to_execute`: A regular expression. All test assertions in the executable test suite where the label matches the regular expression will be used in the test run, all other will be skipped. The default value '.*' matches all test assertions.
+
+Here is the XML snippet for these parameters:
+
+```xml
+	<ParameterList name="ETF Standard Parameters for XML test objects">
+		<parameter name="files_to_test" required="true">
+			<defaultValue>.*</defaultValue>
+			<description ref="TR.filesToTest"/>
+			<allowedValues>.*</allowedValues>
+			<type>string</type>
+		</parameter>
+		<parameter name="tests_to_execute" required="false">
+			<defaultValue>.*</defaultValue>
+			<description ref="TR.testsToExecute"/>
+			<allowedValues>.*</allowedValues>
+			<type>string</type>
+		</parameter>
+	</ParameterList>
+```
+
+## Message template bundles
+
+Message templates are collected in an XML document with a root element `etf:TranslationTemplateBundle`. The file name must end with the suffix "-ettb.xml". [generic-ettb.xml](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-ettb.xml) can be used as a starting point for a translation template bundle (do not forget to change the id attribute to a different UUID).
+
+Each message template is in an `etf:LangTranslationTemplateCollection` element and includes an `etf:TranslationTemplate` per language for the same message. The language is encoded in the `language` attribute using language codes used in HTTP headers, e.g. "en" for English.
+
+The placeholders are embedded in curly brackets, e.g. "{filename}".
+
+Here is an example with a single message template:
+
+```xml
+<TranslationTemplateBundle xmlns="http://www.interactive-instruments.de/etf/2.0" 
+   id="EID27117afb-11aa-4e45-aa3d-0e1e65bdccb8">
+	<translationTemplateCollections>
+	  <LangTranslationTemplateCollection name="TR.incorrectRoot">
+		 <translationTemplates>
+			<TranslationTemplate language="en" name="TR.incorrectRoot">XML document '{filename}': The root element is not one of the recognised feature collections: wfs:FeatureCollection (WFS 1.1 or WFS 2.0) or gml:FeatureCollection (GML 3.1 or GML 3.2). The name of the root element is '{elementName}' in namespace '{namespace}'.</TranslationTemplate>
+			<TranslationTemplate language="de" name="TR.incorrectRoot">XML-Dokument '{filename}': Das Wurzelelement ist keines der erwarteten Feature-Collection-Elemente: wfs:FeatureCollection (WFS 1.1 oder WFS 2.0) oder gml:FeatureCollection (GML 3.1 oder GML 3.2). Der Name des Wurzelelements is '{elementName}' im Namensraum '{namespace}'.</TranslationTemplate>
+		 </translationTemplates>
+	  </LangTranslationTemplateCollection>
+	</translationTemplateCollections>
+</TranslationTemplateBundle>
+```
 
 ## Advanced topics
 
-(to be added)
-
-### Multilingual labels and descriptions
-
 ### Tags
+
+Items may be associated with tags. If `etf:ExecutableTestSuite`s are associated with tags, the ETF web application groups the Executable Test Suites by tags.
+
+```xml
+	<tags>
+		<tag ref="EID7f57420f-b228-41ae-9467-86e7ffef6e7e"/>
+	</tags>
+```
+
+where the tag is declared in XML (in a separate document) as:
+
+```xml
+<Tag xmlns="http://www.interactive-instruments.de/etf/2.0" id="EID7f57420f-b228-41ae-9467-86e7ffef6e7e">
+	<label>Data sets in GML</label>
+	<description>Tests for conformance classes specific to data sets encoded in GML.</description>
+</Tag>
+```
 
 ### Dependencies
 
-### Parameters
+Executable Test Suites may depend on other Executable Test Suites. This dependency has two effects. Assume we have three test suites where test suite A depends on test suite B which in turn depends on test suite C.
 
-### Attachements
+* If a user starts a test run for suite A on a set of XML documents, the test run will first test the XML documents against test suite C, then against test suite B and finally test suite A.
+* If a test suite fails then all dependent test suites will be skipped. For example, if test suite B fails, test suite A will be skipped.
+
+One requirement for dependencies between test suites is that each test suite must declare the same parameters and the parameter values will be the same for each test suite.
+
+In addition, within a test suite, dependecies may also be declared between test cases. Again, dependent test cases will be skipped, if a test case fails. With test cases dependencies, it is the responsibility of the developers to ensure that test cases are executed in a sequence that is consistent with the dependecies.
+
+Here are examples how dependencies are declared in XML in an `etf:ExecutableTestSuite` document. For test suites:
+
+```xml
+<dependencies>
+	<executableTestSuite ref="EID545f9e49-009b-4114-9333-7ca26413b5d4"/>
+</dependencies>
+```
+
+For test cases:
+
+```xml
+<dependencies>
+	<testCase ref="EID2ee0045f-cf8d-4979-9d7d-76cb465a0314"/>
+</dependencies>
+```
+
+### Attachments
+
+(TODO)
+
+### Multilingual labels and descriptions
+
+(TODO)
 
 ## Testing in the BaseX GUI
 
-(to be added)
+An Executable Test Suite can be tested using the BaseX GUI application.
 
+For guidance on downloading and installing BaseX see the [BaseX website](http://basex.org/products/download/all-downloads/). It is recommended to use the same version that is also used by ETF, currently version 8.5.3.
+
+(TODO: explain adding the functx and GmlGeoX modules.)
+
+To execute a test suite against a set of XML documents follow these steps:
+
+* Load the XML documents into a new database
+  * Select "Database" > "New..." in the menu.
+  * Select the XML document or the directory with the XML document or a ZIP file with the XML documents.
+  * Use a database name that ends in "-0".
+  * If necessary, add additional file patterns beside "*.xml".
+  * In the tab "Parsing" check "Use internal XML parser".
+  * Leave all other options unchanged and press "OK".
+* Open the XQuery document in the editor.
+* Search for the declaration of the following variables and set their default values:
+  * Set `$projDir` to the local file path where the project files are located.
+  * Set `$dbBaseName` to the name of the database with the "-0" suffix.
+  * Set `$etsFile`to the file path of the `etf:ExecutableTestSuite` document.
+
+    Example:
+    ```
+    declare variable $projDir external := "/Users/portele/Documents/Dropbox/ETF/ets-repository/generic";
+    declare variable $dbBaseName external := "errors";
+    declare variable $etsFile external := $projDir || file:dir-separator() || "ets-template-bsxets.xml";
+    ``` 
+
+Executing the XQuery should now execute the test suite.
