@@ -14,7 +14,8 @@ The content model is specified using an [XML schema](https://github.com/interact
 Here is a simple example with one test case with two test assertions:
 
 ```xml
-<TestTaskResult xmlns="http://www.interactive-instruments.de/etf/2.0" id="EIDc5e50620-5107-4b75-b6c1-74d4465fba0f">
+<TestTaskResult xmlns="http://www.interactive-instruments.de/etf/2.0"
+  id="EIDc5e50620-5107-4b75-b6c1-74d4465fba0f">
   <status>FAILED</status>
   <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
   <duration>1</duration>
@@ -95,7 +96,14 @@ The document is based on the nested structures of test modules, test cases, test
     ```
     declare function local:status($statusValues as xs:string*) as xs:string 
     {
-    if ($statusValues ='FAILED') then 'FAILED' else if ($statusValues ='SKIPPED') then 'SKIPPED' else if ($statusValues ='WARNING') then 'WARNING' else if ($statusValues ='INFO') then 'INFO' else if ($statusValues ='PASSED_MANUAL') then 'PASSED_MANUAL' else if ($statusValues ='PASSED') then 'PASSED' else if ($statusValues ='NOT_APPLICABLE') then 'NOT_APPLICABLE' else 'UNDEFINED'
+    if ($statusValues ='FAILED') then 'FAILED' 
+    else if ($statusValues ='SKIPPED') then 'SKIPPED' 
+    else if ($statusValues ='WARNING') then 'WARNING' 
+    else if ($statusValues ='INFO') then 'INFO' 
+    else if ($statusValues ='PASSED_MANUAL') then 'PASSED_MANUAL' 
+    else if ($statusValues ='PASSED') then 'PASSED' 
+    else if ($statusValues ='NOT_APPLICABLE') then 'NOT_APPLICABLE' 
+    else 'UNDEFINED'
     };
     ```
 
