@@ -130,6 +130,8 @@ The details are discussed in the following sections.
 
 A document specifying an Executable Test Suite is an XML document with the root element `etf:ExecutableTestSuite`. The content model is specified using an [XML schema](https://github.com/interactive-instruments/etf-bsxds/blob/master/src/main/resources/schema/model/test.xsd).
 
+In order to enable that ETF can identify all Executable Test Suite documents (and monitor them for changes) without analysing the file content, the file names have to use a suffix "-bsxets.xml".
+
 Here is a simple example:
 
 ```xml
@@ -258,7 +260,24 @@ Let's go through the document in detail:
 
 ## The XQuery document
 
-(to be added)
+As explained in the sections above, the XQuery has to process the `etf:ExecutableTestSuite` document, execute queries based on the expressions for each XQuery assertion and return a `etf:TestTaskResult` document capturing the result of the test execution.
+
+The ETF test driver for BaseX passes the following external variables to the XQuery, which must be declared in the XQuery and which are necessary to enable the execution of the test suite:
+
+* `$testObjectId` is the id of the test object on which the test suite is to be executed. This information is required to construct the `etf:TestTaskResult` document.
+* `$testTaskResultId` is the id of the result, i.e. the `etf:TestTaskResult` element.
+* `etf:$projDir` is the local path to the project directory that is monitored by ETF and which contains all necessary files including the `etf:ExecutableTestSuite` document, the XQuery document, the `etf:TranslationTemplateBundle` document, etc.
+* `etf:$tmpDir` is the local path to a directory where additional files may be written during execution. This is discussed in the section on attachements below.
+* ETF loads all XML documents under test into one or more BaseX databases which are in the same file directory (`$dbDir`). Typically it will be one database, but for very large sets of XML documents the documents will distributed into several databases due to limitations in the number of XML nodes per database. In this case, the name of the databases will follow the pattern `concat($dbBaseName,'-',$i)` where `$i` is an integer between `0` and `$dbCount-1`. 
+* `$etsFile` is the local path to the XML document of the Executable Test Suite to be executed. 
+* `$validationErrors` is a string with any errors that occured during loading the XML documents under test into BaseX. Only documents with file extensions "xml" and "gml" are processed. Files that are not well-formed XML documents are excluded. If schema validation against a pre-defined schema is activated, only valid schemas are loaded. Any errors detected in the files by the XML parser are reported in this variable. This information may be used in a test assertion.
+
+How the XQuery processes the `etf:ExecutableTestSuite` document, executes queries for each XQuery assertion and generates the `etf:TestTaskResult` document is up to the developer of the Executable Test Suite, but the standard approach is the following:
+
+* ...
+
+
+
 
 ## Parameters
 
@@ -283,4 +302,6 @@ Let's go through the document in detail:
 ### Attachements
 
 ## Testing in the BaseX GUI
+
+(to be added)
 
