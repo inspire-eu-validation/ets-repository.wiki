@@ -11,6 +11,16 @@ In ETF, sets of XML documents are tested using [BaseX](http://basex.org), an XML
 
 The content model is specified using an [XML schema](https://github.com/interactive-instruments/etf-bsxds/blob/master/src/main/resources/schema/model/result.xsd).
 
+The current stable schema is available [here](http://services.interactive-instruments.de/etf/schema/model/resultSet.xsd) and can be used for validating ETF XML structues:
+
+```xml
+<EtfModelItem xmlns="http://www.interactive-instruments.de/etf/2.0"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://www.interactive-instruments.de/etf/2.0 http://services.interactive-instruments.de/etf/schema/model/resultSet.xsd" ...>
+
+</EtfModelItem>
+```
+
 Here is a simple example with one test case with two test assertions:
 
 ```xml
