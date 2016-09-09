@@ -28,46 +28,26 @@ Here is a simple example with one test case with two test assertions:
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
     xsi:schemaLocation="http://www.interactive-instruments.de/etf/2.0 http://services.interactive-instruments.de/etf/schema/model/resultSet.xsd"
   id="EIDc5e50620-5107-4b75-b6c1-74d4465fba0f">
-  <status>FAILED</status>
-  <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
-  <duration>1</duration>
-  <resultedFrom ref="EID545f9e49-009b-4114-9333-7ca26413b5d4"/>
   <testObject ref="EID666f71c1-9af3-4040-a21d-190f953725f4"/>
   <testModuleResults>
     <TestModuleResult id="EIDfdfc25d5-1790-43bd-abb6-2de6263619cc">
       <parent ref="EIDc5e50620-5107-4b75-b6c1-74d4465fba0f"/>
-      <status>FAILED</status>
-      <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
-      <duration>1</duration>
-      <resultedFrom ref="EID8e96257c-ae42-4123-b298-b8c5eda3a027"/>
       <testCaseResults>
         <TestCaseResult id="EID3dab6279-f553-4f93-b1bc-b73329fc69c3">
           <parent ref="EIDfdfc25d5-1790-43bd-abb6-2de6263619cc"/>
-          <status>FAILED</status>
-          <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
-          <duration>1</duration>
-          <resultedFrom ref="EIDf66872d4-3a1f-4581-a501-94200219bf13"/>
           <testStepResults>
             <TestStepResult id="EIDffaf6f6a-66f6-4796-8c42-e5f681517c62">
               <parent ref="EID3dab6279-f553-4f93-b1bc-b73329fc69c3"/>
-              <status>FAILED</status>
-              <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
-              <duration>1</duration>
-              <resultedFrom ref="EIDc177cf64-3a66-4ac4-92b9-61207aab8007"/>
               <testAssertionResults>
                 <TestAssertionResult id="EIDa35d1dd3-7cc2-41c7-9b2b-f60df48ffabb">
                   <parent ref="EIDffaf6f6a-66f6-4796-8c42-e5f681517c62"/>
-                  <status>PASSED</status>
+                  <resultedFrom ref="EIDcab35f1a-6292-44b9-ae2c-9ec62fc0f4b6"/>
                   <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
                   <duration>0</duration>
-                  <resultedFrom ref="EIDcab35f1a-6292-44b9-ae2c-9ec62fc0f4b6"/>
+                  <status>PASSED</status>
                 </TestAssertionResult>
                 <TestAssertionResult id="EIDc18b01ff-f544-4d0e-9a8f-ef3874abd43f">
                   <parent ref="EIDffaf6f6a-66f6-4796-8c42-e5f681517c62"/>
-                  <status>FAILED</status>
-                  <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
-                  <duration>1</duration>
-                  <resultedFrom ref="EID928d8204-3015-4811-82fd-f4779b35385b"/>
                   <messages>
                     <message ref="TR.filesWithErrors">
                       <translationArguments>
@@ -82,14 +62,34 @@ Here is a simple example with one test case with two test assertions:
                       </translationArguments>
                     </message>
                   </messages>
+                  <resultedFrom ref="EID928d8204-3015-4811-82fd-f4779b35385b"/>
+                  <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
+                  <duration>1</duration>
+                  <status>FAILED</status>
                 </TestAssertionResult>
               </testAssertionResults>
+              <resultedFrom ref="EIDc177cf64-3a66-4ac4-92b9-61207aab8007"/>
+              <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
+              <duration>1</duration>
+              <status>FAILED</status>
             </TestStepResult>
           </testStepResults>
+          <resultedFrom ref="EIDf66872d4-3a1f-4581-a501-94200219bf13"/>
+          <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
+          <duration>1</duration>
+          <status>FAILED</status>
         </TestCaseResult>
       </testCaseResults>
+      <resultedFrom ref="EID8e96257c-ae42-4123-b298-b8c5eda3a027"/>
+      <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
+      <duration>1</duration>
+      <status>FAILED</status>
     </TestModuleResult>
   </testModuleResults>
+  <resultedFrom ref="EID545f9e49-009b-4114-9333-7ca26413b5d4"/>
+  <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
+  <duration>1</duration>
+  <status>FAILED</status>
 </TestTaskResult>
 ```
 
