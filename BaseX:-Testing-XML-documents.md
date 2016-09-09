@@ -15,6 +15,8 @@ Here is a simple example with one test case with two test assertions:
 
 ```xml
 <TestTaskResult xmlns="http://www.interactive-instruments.de/etf/2.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://www.interactive-instruments.de/etf/2.0 http://services.interactive-instruments.de/etf/schema/model/resultSet.xsd"
   id="EIDc5e50620-5107-4b75-b6c1-74d4465fba0f">
   <status>FAILED</status>
   <startTimestamp>2016-09-05T13:10:24Z</startTimestamp>
@@ -136,7 +138,8 @@ Here is a simple example:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<ExecutableTestSuite xmlns="http://www.interactive-instruments.de/etf/2.0" id="EID545f9e49-009b-4114-9333-7ca26413b5d4">
+<ExecutableTestSuite xmlns="http://www.interactive-instruments.de/etf/2.0"     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://www.interactive-instruments.de/etf/2.0 http://services.interactive-instruments.de/etf/schema/model/resultSet.xsd" id="EID545f9e49-009b-4114-9333-7ca26413b5d4">
 	<itemHash>bQ==</itemHash>
 	<remoteResource>http://github.com/inspire-eu-validation/ets-repository/data-encoding/inspire-gml</remoteResource>
 	<localPath>/auto</localPath>
@@ -243,7 +246,7 @@ Let's go through the document in detail:
 * The element `etf:reference` is a local file reference to the XQuery to be executed by the ETF test driver for BaseX.
 * The elements `etf:version`, `etf:author`, `etf:creationDate`, `etf:lastEditor` and `etf:lastUpdateDate` are used to provide metadata about this version of the Executable Test Suite. The 'date' values are expected to include time and be in the UTC timezone.
 * The element `etf:testDriver` references the test driver for BaseX. The current test driver has a fixed identifier "EID4dddc9e2-1b21-40b7-af70-6a2d156ad130".
-* The element `etf:translationTemplateBundle` references an `etf:TranslationTemplateBundle` object containing all linguistic text in one or more languages used in an Executable Test Suite. The structure of the document is described below. Multiple Executable Test Suites may share a single bundle. A bundle is typically managed as a separate XML document.
+* The element `etf:translationTemplateBundle` references an `etf:TranslationTemplateBundle` object containing all linguistic text in one or more languages used in an Executable Test Suite. The structure of the document is described below. Multiple Executable Test Suites may share a single bundle. A bundle is typically managed as a separate XML document located the sub directory `include-metadata`.
 * The element `etf:supportedTestObjectTypes` includes references to the `etf:TestObjectType`s that this Executable Test Suite supports, i.e. the Executable Test Suite can be executed on test objects that are of one the referenced types. For each supported `etf:TestObjectType` an element `etf:testObjectType` is created.
 * Test modules, test cases, test steps and test assertions are described in the document where the nesting represents the structure of the test items. The example above has a single test module with a single test case with a single test step and two test assertions.
 * For BaseX tests the concept of test steps is usually not applicable and there will be exactly one test step for each test case. If label and description of the test step are set to the values "IGNORE" the superfluous test step will not be shown in test reports.
@@ -345,7 +348,7 @@ Here is the XML snippet for these parameters:
 
 ## Message template bundles
 
-Message templates are collected in an XML document with a root element `etf:TranslationTemplateBundle`. The file name must end with the suffix "-ettb.xml". [generic-ettb.xml](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-ettb.xml) can be used as a starting point for a translation template bundle (do not forget to change the id attribute to a different UUID).
+Message templates are collected in an XML document with a root element `etf:TranslationTemplateBundle`. The file name must end with the suffix "-ettb.xml" and must be located in the directory `include-metadata`. [generic-ettb.xml](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-ettb.xml) can be used as a starting point for a translation template bundle (do not forget to change the id attribute to a different UUID).
 
 Each message template is in an `etf:LangTranslationTemplateCollection` element and includes an `etf:TranslationTemplate` per language for the same message. The language is encoded in the `language` attribute using language codes used in HTTP headers, e.g. "en" for English.
 
@@ -354,7 +357,9 @@ The placeholders are embedded in curly brackets, e.g. "{filename}".
 Here is an example with a single message template:
 
 ```xml
-<TranslationTemplateBundle xmlns="http://www.interactive-instruments.de/etf/2.0" 
+<TranslationTemplateBundle xmlns="http://www.interactive-instruments.de/etf/2.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://www.interactive-instruments.de/etf/2.0 http://services.interactive-instruments.de/etf/schema/model/resultSet.xsd"
    id="EID27117afb-11aa-4e45-aa3d-0e1e65bdccb8">
 	<translationTemplateCollections>
 	  <LangTranslationTemplateCollection name="TR.incorrectRoot">
@@ -379,14 +384,37 @@ Items may be associated with tags. If `etf:ExecutableTestSuite`s are associated 
 	</tags>
 ```
 
-where the tag is declared in XML (in a separate document) as:
+where the tag is declared in XML (in a separate document, in the `include-metadata` directory) as:
 
 ```xml
-<Tag xmlns="http://www.interactive-instruments.de/etf/2.0" id="EID7f57420f-b228-41ae-9467-86e7ffef6e7e">
+<Tag xmlns="http://www.interactive-instruments.de/etf/2.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://www.interactive-instruments.de/etf/2.0 http://services.interactive-instruments.de/etf/schema/model/resultSet.xsd"
+id="EID7f57420f-b228-41ae-9467-86e7ffef6e7e">
 	<label>Data sets in GML</label>
 	<description>Tests for conformance classes specific to data sets encoded in GML.</description>
 </Tag>
 ```
+
+### Test Object Types
+
+Currently only one Test Object Type is supported and statically predefined by the Test Driver:
+
+```xml
+<etf:TestObjectType xmlns="http://www.interactive-instruments.de/etf/2.0"
+    xmlns:etf="http://www.interactive-instruments.de/etf/2.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://www.interactive-instruments.de/etf/2.0 http://services.interactive-instruments.de/etf/schema/model/resultSet.xsd"
+    id="EIDe1d4a306-7a78-4a3b-ae2d-cf5f0810853e">
+    <label>INSPIRE data set in GML</label>
+    <description>A set of XML documents. Each document is either a WFS 2.0 FeatureCollection, a GML
+        3.2 Feature Collection or an INSPIRE Base 3.2 or 3.3 SpatialDataSet. All features are GML
+        3.2 Features.</description>
+</etf:TestObjectType>
+```
+
+In future versions test developer defined Test Object Types can be declared in XML in the `include-metadata` directory.
+
 
 ### Dependencies
 
@@ -394,10 +422,9 @@ Executable Test Suites may depend on other Executable Test Suites. This dependen
 
 * If a user starts a test run for suite A on a set of XML documents, the test run will first test the XML documents against test suite C, then against test suite B and finally test suite A.
 * If a test suite fails then all dependent test suites will be skipped. For example, if test suite B fails, test suite A will be skipped.
+* The user will be prompted to set parameters for test suite A, which will also be passed to test suite B and C. If test suite B or C declare different parameters than test suite A, the default values for these parameters will be used. Undefined parameters will be ignored.
 
-One requirement for dependencies between test suites is that each test suite must declare the same parameters and the parameter values will be the same for each test suite.
-
-In addition, within a test suite, dependecies may also be declared between test cases. Again, dependent test cases will be skipped, if a test case fails. With test cases dependencies, it is the responsibility of the developers to ensure that test cases are executed in a sequence that is consistent with the dependecies.
+In addition, within a test suite, dependencies may also be declared between test cases. Again, dependent test cases will be skipped, if a test case fails. With test cases dependencies, it is the responsibility of the developers to ensure that test cases are executed in a sequence that is consistent with the dependecies.
 
 Here are examples how dependencies are declared in XML in an `etf:ExecutableTestSuite` document. For test suites:
 
