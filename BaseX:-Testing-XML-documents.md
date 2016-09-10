@@ -423,8 +423,7 @@ Currently only one Test Object Type is supported and statically predefined by th
 </etf:TestObjectType>
 ```
 
-In future versions test developer defined Test Object Types can be declared in XML in the `include-metadata` directory.
-
+In future versions of ETF it is planned that new Test Object Types may be specified by a test developer defined and declared in XML in the `include-metadata` directory.
 
 ### Dependencies
 
@@ -454,7 +453,36 @@ For test cases:
 
 ### Attachments
 
-(TODO)
+An Executable Test Suite may record additional information to a test result as attachments. In the case of tests on XML documents, these are typically the following:
+
+* A log file that includes the information that the XQuery logs using the log() function. If the `type` attribute is set to "LogFile", the information will be included in the HTML test report.
+* A file with statistical information of the content of the XML documents. If the `type` attribute is set to "StatisticalReport", the information will be included in the HTML test report.
+* A file with the dynamic XQuery, which may help with debugging in case of any errors.  
+
+Attachments are written to the temporary directory (variable `$tmpDir`) and the links to them are included in the `etf:TestTaskResult`. An example: 
+
+```xml
+<attachments>
+ <Attachment type="LogFile" id="EID784dc01e-280d-4f18-886b-2a024be076b2">
+	<label>Log file</label>
+	<encoding>UTF-8</encoding>
+	<mimeType>text/plain</mimeType>
+	<referencedData href="file:///Users/portele/Documents/Dropbox/ETF/ets-repository/inspire/tmp/EID2fbe9703-aa7e-4cf3-b525-d8292aa84988-log.txt"/>
+ </Attachment>
+ <Attachment type="StatisticalReport" id="EID5083f179-3dfa-42b5-a764-2c9abeb9111f">
+	<label>Feature statistics</label>
+	<encoding>UTF-8</encoding>
+	<mimeType>application/xml</mimeType>
+	<referencedData href="file:///Users/portele/Documents/Dropbox/ETF/ets-repository/inspire/tmp/EID2fbe9703-aa7e-4cf3-b525-d8292aa84988-stat.xml"/>
+ </Attachment>
+ <Attachment type="Query" id="EIDc4b1bbb6-27c1-4f1f-860a-352441da4296">
+	<label>XQuery executed against the dataset</label>
+	<encoding>UTF-8</encoding>
+	<mimeType>text/plain</mimeType>
+	<referencedData href="file:///Users/portele/Documents/Dropbox/ETF/ets-repository/inspire/tmp/EID2fbe9703-aa7e-4cf3-b525-d8292aa84988-query.xq"/>
+ </Attachment>
+</attachments>
+```
 
 ### Multilingual labels and descriptions
 
@@ -466,7 +494,14 @@ An Executable Test Suite can be tested using the BaseX GUI application.
 
 For guidance on downloading and installing BaseX see the [BaseX website](http://basex.org/products/download/all-downloads/). It is recommended to use the same version that is also used by ETF, currently version 8.5.3.
 
-(TODO: explain adding the functx and GmlGeoX modules.)
+Two additional modules should be installed in the local BaseX installation as they are frequently used in Executable Test Suites:
+
+* the standard functx module
+* the [GmlGeoX module](https://github.com/interactive-instruments/etf-gmlgeox) for spatial extensions
+
+To add the functx module, select "Options", then "Packages...", then "Install from URI...", enter the URI "http://files.basex.org/modules/expath/functx-1.0.xar" and press "OK".
+
+To add the GmlGeoX module, download the latest JAR file (TODO: where?). Select again "Options", then "Packages...", then "Install..." and navigate to the JAR file. Press "Choose".
 
 To execute a test suite against a set of XML documents follow these steps:
 
@@ -491,3 +526,12 @@ To execute a test suite against a set of XML documents follow these steps:
     ``` 
 
 Executing the XQuery should now execute the test suite.
+
+During the development of a test suite, it may be handy to compile a special XQuery that 
+
+* loads a test file using the doc() function
+* includes the functions that will be called from expressions in assertions
+* sets the relevant variables used in expressions in assertions
+* adds the expression of a single assertion that should be tested
+
+This approach may speed up testing. For example, loading a test document using the doc() function allows to make immediate changes to a test file without reloading a database. 
