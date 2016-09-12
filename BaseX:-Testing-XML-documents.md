@@ -503,6 +503,8 @@ To add the functx module, select "Options", then "Packages...", then "Install fr
 
 To add the GmlGeoX module, download the latest JAR file (TODO: where?). Select again "Options", then "Packages...", then "Install..." and navigate to the JAR file. Press "Choose".
 
+In addition, it may be necessary to copy the libraries used by the GmlGeoX module to the `lib` directory of BaseX. In order to to this, unzip the GmlGeoX JAR file and copy the contents to the `lib` directory of the local BaseX installation. For example, on a Mac this will typically be `/usr/local/Cellar/basex/8.5.3/libexec/lib`.
+
 To execute a test suite against a set of XML documents follow these steps:
 
 * Load the XML documents into a new database
