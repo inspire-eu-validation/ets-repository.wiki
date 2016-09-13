@@ -4,7 +4,7 @@ How this is done is different for each test engine supported by ETF as each Exec
 
 ## Testing XML documents (test engine: BaseX)
 
-See [here](basex.md).
+See [here](https://github.com/interactive-instruments/ets-repository/wiki/BaseX:-Testing-XML-documents).
 
 ## Testing web services (test engine: SoapUI)
 
