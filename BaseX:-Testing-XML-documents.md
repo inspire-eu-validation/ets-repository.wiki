@@ -486,7 +486,7 @@ Attachments are written to the temporary directory (variable `$tmpDir`) and the 
 
 ### Multilingual labels and descriptions
 
-(TODO)
+(TODO: future work, this is not used at this time in the INSPIRE ETSs)
 
 ## Testing in the BaseX GUI
 
