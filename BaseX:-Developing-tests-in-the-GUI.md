@@ -7,7 +7,7 @@ For guidance on downloading and installing BaseX see the [BaseX website](http://
 Two additional modules should be installed in the local BaseX installation as they are frequently used in Executable Test Suites:
 
 * the standard functx module
-* the [GmlGeoX module](https://github.com/interactive-instruments/etf-gmlgeox) for spatial extensions
+* the [GmlGeoX module](https://github.com/interactive-instruments/etf-gmlgeox) for spatial extensions ([download the latest version](https://services.interactive-instruments.de//etfdev-af/etf-public-releases/de/interactive_instruments/etf/bsxm/etf-gmlgeox/) using `etf-public-releases` as user and password)
 
 To add the functx module, select "Options", then "Packages...", then "Install from URI...", enter the URI "http://files.basex.org/modules/expath/functx-1.0.xar" and press "OK".
 
