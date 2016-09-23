@@ -11,7 +11,7 @@ Two additional modules should be installed in the local BaseX installation as th
 
 To add the functx module, select "Options", then "Packages...", then "Install from URI...", enter the URI "http://files.basex.org/modules/expath/functx-1.0.xar" and press "OK".
 
-To add the GmlGeoX module, [download the latest version of the JAR file](https://services.interactive-instruments.de//etfdev-af/etf-public-releases/de/interactive_instruments/etf/bsxm/etf-gmlgeox/) using `etf-public-releases` as user and password). Select again "Options", then "Packages...", then "Install..." and navigate to the JAR file. Press "Choose".
+To add the GmlGeoX module, [download the latest version of the JAR file](https://services.interactive-instruments.de//etfdev-af/etf-public-releases/de/interactive_instruments/etf/bsxm/etf-gmlgeox/) using `etf-public-releases` as user and password. Select again "Options", then "Packages...", then "Install..." and navigate to the JAR file. Press "Choose".
 
 In addition, it may be necessary to copy the libraries used by the GmlGeoX module to the `lib` directory of BaseX. In order to to this, unzip the GmlGeoX JAR file and copy the contents to the `lib` directory of the local BaseX installation. For example, on a Mac this will typically be `/usr/local/Cellar/basex/8.5.3/libexec/lib`.
 
