@@ -253,7 +253,7 @@ Let's go through the document in detail:
 * All items, except the top level test suite, has a `etf:parent` child element with a `ref` attribute. The value of the `ref` attribute is the `id` of the ancestor item. Like in the case of the test result in the section "Introduction", the `ref` value is redundant as it could be derived from the nested document structure, but it is required so that the items can also be handled separately within ETF without losing the relationships between the items.
 * The elements `etf:itemHash` and `etf:localPath` are used by ETF internally. Use "bQ==" and "/auto" as initial values respectively.
 * The element `etf:remoteResource` may be included to provide a link to a webpage where additional information about the test suite can be found.
-* The element `etf:reference` is a local file reference to the XQuery to be executed by the ETF test driver for BaseX.
+* The element `etf:reference` is a local file reference to [the XQuery](#the-xquery-document) to be executed by the ETF test driver for BaseX.
 * The elements `etf:version`, `etf:author`, `etf:creationDate`, `etf:lastEditor` and `etf:lastUpdateDate` are used to provide metadata about this version of the Executable Test Suite. The 'date' values are expected to include time and be in the UTC timezone.
 * The element `etf:testDriver` references the test driver for BaseX. The current test driver has a fixed identifier "EID4dddc9e2-1b21-40b7-af70-6a2d156ad130".
 * The element `etf:translationTemplateBundle` references an `etf:TranslationTemplateBundle` object containing all linguistic text in one or more languages used in an Executable Test Suite. The structure of the document is described below. Multiple Executable Test Suites may share a single bundle. A bundle is typically managed as a separate XML document located the sub directory `include-metadata`.
@@ -298,13 +298,20 @@ How the XQuery processes the `etf:ExecutableTestSuite` document, executes querie
 * Try/catch blocks are used frequently to contain error situations as good as possible, including errors in the XQuery fragments in `etf:expression` elements.
 * This XQuery is executed using eval() and the result is returned to the ETF test driver.
 
-A generic template for reuse is available in the [directory 'generic'](https://github.com/interactive-instruments/ets-repository/tree/master/generic). This includes
+A generic template for reuse is available in the [directory 'generic'](https://github.com/interactive-instruments/etf-ets-repository/tree/master/generic). 
 
-* a [generic XQuery](https://github.com/interactive-instruments/ets-repository/blob/master/generic/ets-generic-bsxets.xq),
-* a [generic XQuery prolog](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-query-prolog.xq) for the dynamic XQuery that is compiled by ets-generic-bsxets.xq,
+In the INSPIRE case, there are three different XQuery options that are used. In Exectuable Test Suites that
+* ... test features (elements substitutable for gml:AbstractFeature) and which include tests calling functions of the GmlGeoX library, use [inspire-bsxets.xq](https://github.com/inspire-eu-validation/ets-repository/blob/master/inspire-bsxets.xq);
+* ... test features (elements substitutable for gml:AbstractFeature), but without using the GmlGeoX library, use [inspire-noggeo-bsxets.xq](https://github.com/inspire-eu-validation/ets-repository/blob/master/inspire-noggeo-bsxets.xq);
+* ... test metadata records (gmd:MD_Metadata), always use [inspire-md-bsxets.xq](https://github.com/inspire-eu-validation/ets-repository/blob/master/inspire-md-bsxets.xq).
+
+The generic template included with ETF is designed for testing features (however, the basic structure is the same, if metadata records or other XML elements are subject to the tests). The generic template consists of
+
+* a [generic XQuery](https://github.com/interactive-instruments/etf-ets-repository/blob/master/generic/ets-generic-bsxets.xq),
+* a [generic XQuery prolog](https://github.com/interactive-instruments/etf-ets-repository/blob/master/generic/generic-query-prolog.xq) for the dynamic XQuery that is compiled by ets-generic-bsxets.xq,
 * additional preparatory statements that add a statistics table with the number of features per feature type is adds features with geometries to a spatial index to support spatial queries in assertions using the [GmlGeoX module](https://github.com/interactive-instruments/etf-gmlgeox)),
-* a [starting point for a translation template bundle](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-ettb.xml) and
-* a [statistical table template](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-esrtt.xml).
+* a [starting point for a translation template bundle](https://github.com/interactive-instruments/etf-ets-repository/blob/master/generic/include-metadata/generic-ettb.xml) and
+* a [statistical table template](https://github.com/interactive-instruments/etf-ets-repository/blob/master/generic/include-metadata/generic-esrtt.xml).
 
 In this generic XQuery, the following variables are passed to the dynamic XQuery, i.e. these variables are available in the `etf:expression` fragments:
 
@@ -319,7 +326,7 @@ In this generic XQuery, the following variables are passed to the dynamic XQuery
 
 Currently the XQuery fragment in an `etf:expression` in each assertion has to return a sequence of items, where the first item is a string with the status, e.g. 'PASSED' or 'FAILED'. Any additional items must be `etf:message` elements. 
 
-The current mechanism will soon be replaced by a new BaseX module implementing a listener similar to the following XQuery functions currently defined in generic-query-prolog.xq:
+The current mechanism will in the future be replaced by a new BaseX module implementing a listener similar to the following XQuery functions currently defined in generic-query-prolog.xq:
 
 * `start($id as xs:string) as empty-sequence()`
 * `end($id as xs:string, $status as xs:string) as empty-sequence()`
@@ -358,7 +365,9 @@ Here is the XML snippet for these parameters:
 
 ## Message template bundles
 
-Message templates are collected in an XML document with a root element `etf:TranslationTemplateBundle`. The file name must end with the suffix "-ettb.xml" and must be located in the directory `include-metadata`. [generic-ettb.xml](https://github.com/interactive-instruments/ets-repository/blob/master/generic/generic-ettb.xml) can be used as a starting point for a translation template bundle (do not forget to change the id attribute to a different UUID).
+Message templates are collected in an XML document with a root element `etf:TranslationTemplateBundle`. The file name must end with the suffix "-ettb.xml" and must be located in the directory `include-metadata`. [generic-ettb.xml](https://github.com/interactive-instruments/etf-ets-repository/blob/master/generic/include-metadata/generic-ettb.xml) can be used as a starting point for a translation template bundle (do not forget to change the id attribute to a different UUID).
+
+The template bundle for the BaseX-tests in INSPIRE is [TranslationTemplateBundle-EID70a263c0-0ad7-42f2-9d4d-0d8a4ca71b52.xml](https://github.com/inspire-eu-validation/ets-repository/blob/master/include-metadata/TranslationTemplateBundle-EID70a263c0-0ad7-42f2-9d4d-0d8a4ca71b52.xml).
 
 Each message template is in an `etf:LangTranslationTemplateCollection` element and includes an `etf:TranslationTemplate` per language for the same message. The language is encoded in the `language` attribute using language codes used in HTTP headers, e.g. "en" for English.
 
@@ -490,4 +499,4 @@ Attachments are written to the temporary directory (variable `$tmpDir`) and the 
 
 ## Testing in the BaseX GUI
 
-An Executable Test Suite can be tested using the BaseX GUI application. See [this page](https://github.com/interactive-instruments/ets-repository/wiki/BaseX:-Developing-tests-in-the-GUI) for details.
+An Executable Test Suite can be tested using the BaseX GUI application. See [this page](https://github.com/inspire-eu-validation/ets-repository/wiki/BaseX:-Developing-tests-in-the-GUI) for details.
