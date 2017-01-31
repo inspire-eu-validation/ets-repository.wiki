@@ -2,7 +2,7 @@ An Executable Test Suite is typically developed and tested using the BaseX GUI a
 
 ### Setup
 
-For guidance on downloading and installing BaseX see the [BaseX website](http://basex.org/products/download/all-downloads/). It is recommended to use the same version that is also used by ETF, currently version 8.5.3.
+For guidance on downloading and installing BaseX see the [BaseX website](http://basex.org/products/download/all-downloads/). It is recommended to use the same version that is also used by ETF, currently version 8.6.
 
 Two additional modules should be installed in the local BaseX installation as they are frequently used in Executable Test Suites:
 
@@ -13,7 +13,7 @@ To add the functx module, select "Options", then "Packages...", then "Install fr
 
 To add the GmlGeoX module, [download the latest version of the JAR file](https://services.interactive-instruments.de//etfdev-af/etf-public-releases/de/interactive_instruments/etf/bsxm/etf-gmlgeox/) using `etf-public-releases` as user and password. Select again "Options", then "Packages...", then "Install..." and navigate to the JAR file. Press "Choose".
 
-If you are using BaseX before version 8.6 (released on 24.01.2017), it may be necessary to copy the libraries used by the GmlGeoX module to the `lib` directory of BaseX. In order to to this, unzip the GmlGeoX JAR file and copy the contents to the `lib` directory of the local BaseX installation. For example, on a Mac this will typically be `/usr/local/Cellar/basex/8.5.3/libexec/lib`.
+If you are using BaseX **before version 8.6** (released on 24.01.2017), it may be necessary to copy the libraries used by the GmlGeoX module to the `lib` directory of BaseX. In order to to this, unzip the GmlGeoX JAR file and copy the contents to the `lib` directory of the local BaseX installation. For example, on a Mac this will typically be `/usr/local/Cellar/basex/8.5.3/libexec/lib`.
 
 ### Executing tests
 
