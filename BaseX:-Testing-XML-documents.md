@@ -365,7 +365,7 @@ Here is the XML snippet for these parameters:
 
 ## Message template bundles
 
-Message templates are collected in an XML document with a root element `etf:TranslationTemplateBundle`. The file name must end with the suffix "-ettb.xml" and must be located in the directory `include-metadata`. [generic-ettb.xml](https://github.com/interactive-instruments/etf-ets-repository/blob/master/generic/include-metadata/generic-ettb.xml) can be used as a starting point for a translation template bundle (do not forget to change the id attribute to a different UUID).
+Message templates are collected in an XML document with a root element `etf:TranslationTemplateBundle`. The file name must start with the prefix "TranslationTemplateBundle" and must be located in the directory `include-metadata`. [generic-ettb.xml](https://github.com/interactive-instruments/etf-ets-repository/blob/master/generic/include-metadata/generic-ettb.xml) can be used as a starting point for a translation template bundle (do not forget to change the id attribute to a different UUID).
 
 The template bundle for the BaseX-tests in INSPIRE is [TranslationTemplateBundle-EID70a263c0-0ad7-42f2-9d4d-0d8a4ca71b52.xml](https://github.com/inspire-eu-validation/ets-repository/blob/master/include-metadata/TranslationTemplateBundle-EID70a263c0-0ad7-42f2-9d4d-0d8a4ca71b52.xml).
 
