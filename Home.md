@@ -1,1 +1,1 @@
-The pages have been moved to http://docs.etf-validator.net/v2.0/Developer_manuals/Developing_Executable_Test_Suites.html .
+The ETS developer documentation moved to http://docs.etf-validator.net/v2.0/Developer_manuals/Developing_Executable_Test_Suites.html .
