@@ -1,5 +1,8 @@
 **TBD**
 
+***
+
+
 # Unexpected validation error on counterclockwise polygon. 
 ## Problem
 The validation error states that the outer ring of the polygon is not counter clockwise while in fact it is counter clockwise.
