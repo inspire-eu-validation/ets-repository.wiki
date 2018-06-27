@@ -1,9 +1,8 @@
-**TBD**
-
-***
-
 # TOC
 [Unexpected validation error on counterclockwise polygon](https://github.com/inspire-eu-validation/ets-repository/wiki/FAQ/#unexpected-validation-error-on-counterclockwise-polygon)
+
+
+***
 
 # FAQs
 
