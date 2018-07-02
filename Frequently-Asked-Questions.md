@@ -1,15 +1,13 @@
-# FAQs
-
-## Why is the Abstract Test Suite in the INSPIRE data specifications different from the ones on GitHub?
+# Why is the Abstract Test Suite in the INSPIRE data specifications different from the ones on GitHub?
 * The changes (with comments) are described in each abstract test suite readme, e.g. [https://github.com/inspire-eu-validation/data-au/blob/master/README.md#approach](https://github.com/inspire-eu-validation/data-au/blob/master/README.md#approach)
 * For each conformance class there is a mapping of the test cases to the original test in the INSPIRE Data Specification, e.g. [https://github.com/inspire-eu-validation/data-hy/tree/3.1/hy-p-as#test-cases or https://github.com/inspire-eu-validation/data/tree/3.0rc3/schemas#test-cases](https://github.com/inspire-eu-validation/data-hy/tree/3.1/hy-p-as#test-cases or https://github.com/inspire-eu-validation/data/tree/3.0rc3/schemas#test-cases)
 
-## If I don´t understand the error messages, where can I get more information?
+# If I don´t understand the error messages, where can I get more information?
 * The checked requirements are listed in the description above the error. There is also a link to the test cases in the underlying Abstract Test Suite.
 * If, after studying the requirements, you think that the error is unjustified (suspected error in the ETS) please  open an issue in the [ETS repository](https://github.com/inspire-eu-validation/ets-repository/issues). It is best to check beforehand whether someone has already reported the error.
 * If you think that a request or test case is inappropriate or excessive (suspected error in ATS or TG) please open an issue in the [ETS repository](https://github.com/inspire-eu-validation/ets-repository/issues). Check if someone has already reported the error.
 
-## Why do I get an error when I use multiple test files with geoemetries that have identical IDs?
+# Why do I get an error when I use multiple test files with geoemetries that have identical IDs?
 * The ETSs and the framework XQueries assume that every feature has a distinct gml:id. For example, if there are multiple features with the same gml:id and incorrect geometries, assertion gmlas.d.11 in this ETS will throw an exception:
 
 ```
@@ -21,14 +19,14 @@ System error in the Executable Test Suite. Please contact a system administrator
 * In general, this assumption will be met as long as data from a single dataset is used, but strictly this does not have to be the case. Therefore, the queries should be changed to support also duplicate gml:id values (as long as these are in different files).
 * See Issue: [#101](https://github.com/inspire-eu-validation/ets-repository/issues/101)
 
-## Why is there no Character encoding test in the INSPIRE GML encoding tests
+# Why is there no Character encoding test in the INSPIRE GML encoding tests
 * Currently the test for UTF-8 is disabled as the test would require a BaseX extension - the XML declaration is NOT part of the node set in XML databases.
 * See Issue: [#23](https://github.com/inspire-eu-validation/ets-repository/issues/23)
 
-## Why does schema validation only validates against schemas referenced in xsi:schemaLocation?
+# Why does schema validation only validates against schemas referenced in xsi:schemaLocation?
 * Only schema validation against the schemas provided in the xsi:schemaLocation attribute is currently supported. The built-in validator used by Java for validating XML documents against a pre-selected schema, e.g. apiso.xsd, has issues.
 * See Issue: [#22](https://github.com/inspire-eu-validation/ets-repository/issues/22)
 
-## Why is there an validation error that the outer ring of the polygon is not counter-clockwise while in fact it is counter-clockwise.
+# Why is there an validation error that the outer ring of the polygon is not counter-clockwise while in fact it is counter-clockwise.
 * This is a bug and the test has to be updated for coordinates in a left-handed CRS (like ETRS89 lat/lon).
 * See Issues: [#60](https://github.com/inspire-eu-validation/ets-repository/issues/60), [#137](https://github.com/inspire-eu-validation/ets-repository/issues/137), [#147](https://github.com/inspire-eu-validation/ets-repository/issues/147)
