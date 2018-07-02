@@ -9,7 +9,18 @@
 * If, after studying the requirements, you think that the error is unjustified (suspected error in the ETS) please  open an issue in the [ETS repository](https://github.com/inspire-eu-validation/ets-repository/issues). It is best to check beforehand whether someone has already reported the error.
 * If you think that a request or test case is inappropriate or excessive (suspected error in ATS or TG) please open an issue in the [ETS repository](https://github.com/inspire-eu-validation/ets-repository/issues). Check if someone has already reported the error.
 
+## Why do I get an error when I use multiple test files with geoemetries that have identical IDs?
+* The ETSs and the framework XQueries assume that every feature has a distinct gml:id. For example, if there are multiple features with the same gml:id and incorrect geometries, assertion gmlas.d.11 in this ETS will throw an exception:
+
+```
+System error in the Executable Test Suite. Please contact a system administrator. Error information:
+[err:XPTY0004] Cannot return node() as node(): ((: node(), true :) ((db:open-pr.... 
+(67/33)
+```
+
+* In general, this assumption will be met as long as data from a single dataset is used, but strictly this does not have to be the case. Therefore, the queries should be changed to support also duplicate gml:id values (as long as these are in different files).
+* See Issue: [#101](https://github.com/inspire-eu-validation/ets-repository/issues/101)
+
 ## Why is there an validation error that the outer ring of the polygon is not counter-clockwise while in fact it is counter-clockwise.
 * This is a bug and the test has to be updated for coordinates in a left-handed CRS (like ETRS89 lat/lon).
-* See Issues: 
-[#60](https://github.com/inspire-eu-validation/ets-repository/issues/60), [#137](https://github.com/inspire-eu-validation/ets-repository/issues/137), [#147](https://github.com/inspire-eu-validation/ets-repository/issues/147)
+* See Issues: [#60](https://github.com/inspire-eu-validation/ets-repository/issues/60), [#137](https://github.com/inspire-eu-validation/ets-repository/issues/137), [#147](https://github.com/inspire-eu-validation/ets-repository/issues/147)
