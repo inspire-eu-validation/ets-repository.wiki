@@ -21,6 +21,14 @@ System error in the Executable Test Suite. Please contact a system administrator
 * In general, this assumption will be met as long as data from a single dataset is used, but strictly this does not have to be the case. Therefore, the queries should be changed to support also duplicate gml:id values (as long as these are in different files).
 * See Issue: [#101](https://github.com/inspire-eu-validation/ets-repository/issues/101)
 
+## Why is there no Character encoding test in the INSPIRE GML encoding tests
+* Currently the test for UTF-8 is disabled as the test would require a BaseX extension - the XML declaration is NOT part of the node set in XML databases.
+* See Issue: [#23](https://github.com/inspire-eu-validation/ets-repository/issues/23)
+
+## Why does schema validation only validates against schemas referenced in xsi:schemaLocation?
+* Only schema validation against the schemas provided in the xsi:schemaLocation attribute is currently supported. The built-in validator used by Java for validating XML documents against a pre-selected schema, e.g. apiso.xsd, has issues.
+* See Issue: [#22](https://github.com/inspire-eu-validation/ets-repository/issues/22)
+
 ## Why is there an validation error that the outer ring of the polygon is not counter-clockwise while in fact it is counter-clockwise.
 * This is a bug and the test has to be updated for coordinates in a left-handed CRS (like ETRS89 lat/lon).
 * See Issues: [#60](https://github.com/inspire-eu-validation/ets-repository/issues/60), [#137](https://github.com/inspire-eu-validation/ets-repository/issues/137), [#147](https://github.com/inspire-eu-validation/ets-repository/issues/147)
