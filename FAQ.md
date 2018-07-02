@@ -1,14 +1,15 @@
-# TOC
-[Unexpected error in polygon geometry](https://github.com/inspire-eu-validation/ets-repository/wiki/FAQ/#unexpected-error-in-polygon-geometry)
-
-***
-
 # FAQs
 
-## Unexpected error in polygon geometry
-### Problem
-The validation error states that the outer ring of the polygon is not counter-clockwise while in fact it is counter-clockwise.
-### Answer:
-This is a bug and the test has to be updated for coordinates in a left-handed CRS (like ETRS89 lat/lon).
-### See Issues: 
+## Why is the Abstract Test Suite in the INSPIRE data specifications different from the ones on GitHub?
+* The changes (with comments) are described in each abstract test suite readme, e.g. [https://github.com/inspire-eu-validation/data-au/blob/master/README.md#approach](https://github.com/inspire-eu-validation/data-au/blob/master/README.md#approach)
+* For each conformance class there is a mapping of the test cases to the original test in the INSPIRE Data Specification, e.g. [https://github.com/inspire-eu-validation/data-hy/tree/3.1/hy-p-as#test-cases or https://github.com/inspire-eu-validation/data/tree/3.0rc3/schemas#test-cases](https://github.com/inspire-eu-validation/data-hy/tree/3.1/hy-p-as#test-cases or https://github.com/inspire-eu-validation/data/tree/3.0rc3/schemas#test-cases)
+
+## I don’t understand the error messages
+* The checked requirements are listed in the description above the error. There is also a link to the test cases in the underlying Abstract Test Suite.
+* If, after studying the requirements, you think that the error is unjustified (suspected error in the ETS) please  open an issue in the [ETS repository](https://github.com/inspire-eu-validation/ets-repository/issues). It is best to check beforehand whether someone has already reported the error.
+* If you think that a request or test case is inappropriate or excessive (suspected error in ATS or TG) please open an issue in the [ETS repository](https://github.com/inspire-eu-validation/ets-repository/issues). Check if someone has already reported the error.
+
+## Why is there an validation error that the outer ring of the polygon is not counter-clockwise while in fact it is counter-clockwise.
+* This is a bug and the test has to be updated for coordinates in a left-handed CRS (like ETRS89 lat/lon).
+* See Issues: 
 [#60](https://github.com/inspire-eu-validation/ets-repository/issues/60), [#137](https://github.com/inspire-eu-validation/ets-repository/issues/137), [#147](https://github.com/inspire-eu-validation/ets-repository/issues/147)
