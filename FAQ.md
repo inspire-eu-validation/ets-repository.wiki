@@ -4,7 +4,7 @@
 * The changes (with comments) are described in each abstract test suite readme, e.g. [https://github.com/inspire-eu-validation/data-au/blob/master/README.md#approach](https://github.com/inspire-eu-validation/data-au/blob/master/README.md#approach)
 * For each conformance class there is a mapping of the test cases to the original test in the INSPIRE Data Specification, e.g. [https://github.com/inspire-eu-validation/data-hy/tree/3.1/hy-p-as#test-cases or https://github.com/inspire-eu-validation/data/tree/3.0rc3/schemas#test-cases](https://github.com/inspire-eu-validation/data-hy/tree/3.1/hy-p-as#test-cases or https://github.com/inspire-eu-validation/data/tree/3.0rc3/schemas#test-cases)
 
-## I don’t understand the error messages
+## If I don´t understand the error messages, where can I get more information?
 * The checked requirements are listed in the description above the error. There is also a link to the test cases in the underlying Abstract Test Suite.
 * If, after studying the requirements, you think that the error is unjustified (suspected error in the ETS) please  open an issue in the [ETS repository](https://github.com/inspire-eu-validation/ets-repository/issues). It is best to check beforehand whether someone has already reported the error.
 * If you think that a request or test case is inappropriate or excessive (suspected error in ATS or TG) please open an issue in the [ETS repository](https://github.com/inspire-eu-validation/ets-repository/issues). Check if someone has already reported the error.
